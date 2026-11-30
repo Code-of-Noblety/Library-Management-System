@@ -12,7 +12,7 @@ export const getSQL = (fileName: string): string => {
         return cache[fileName];
     }
 
-    const filePath = path.join(__dirname, "db", fileName);
+    const filePath = path.join(__dirname, fileName);
     const sql = fs.readFileSync(filePath, "utf-8");
 
     cache[fileName] = sql;
