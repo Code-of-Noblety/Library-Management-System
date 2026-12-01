@@ -1,0 +1,22 @@
+import { pool } from "../config/database.js";
+import { getSQL } from "../db/sql-loader.js";
+
+export const getPrograms = async () => {
+    const sql_command = getSQL("programs/get-all-programs.sql");
+
+    const [rows] = await pool.execute(sql_command);
+
+    return rows;
+};
+
+export const getProgramById = async (id: number) => {
+    const sql_command = getSQL("programs/get-program-by-id.sql");
+
+    const [rows]: any = await pool.execute(sql_command, [id]);
+
+    if (rows.length === 0) {
+        throw new Error("NOT_FOUND");
+    }
+
+    return rows[0];
+};

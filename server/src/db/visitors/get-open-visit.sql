@@ -1,0 +1,4 @@
+SELECT visitID
+FROM LIBRARY_VISITS
+WHERE studentID = ? AND VisitDate = CURDATE() AND Timeout IS NULL
+LIMIT 1;
