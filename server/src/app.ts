@@ -1,12 +1,19 @@
-import dotenv from 'dotenv';
-import express from 'express'
-
-dotenv.config();
+import express from "express";
+import cors from "cors";
+import { env } from "./config/env.js";
+import routes from "./routes/index.js";
+import { notFound, errorHandler } from "./middleware/error.middleware.js";
 
 const app = express();
 
+app.use(cors({ origin: env.clientUrl }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-export default app;
 
+app.use("/api", routes);
+
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;
