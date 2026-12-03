@@ -20,3 +20,8 @@ export const getProgramById = async (id: number) => {
 
     return rows[0];
 };
+
+export const getGenres = async () => {
+    const [rows] = await pool.execute(getSQL("genres/get-all-genres.sql"));
+    return rows;
+};

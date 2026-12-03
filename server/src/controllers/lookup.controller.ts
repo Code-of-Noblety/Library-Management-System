@@ -52,3 +52,18 @@ export const getProgramById = async (req: Request, res: Response) => {
         });
     }
 };
+
+export const getGenres = async (req: Request, res: Response) => {
+    try {
+        const genres = await lookupService.getGenres();
+
+        res.status(200).json({
+            message: "Genres fetched successfully!",
+            success: true,
+            data: genres
+        });
+
+    } catch (err: any) {
+        res.status(500).json({ message: err.message, success: false });
+    }
+};
