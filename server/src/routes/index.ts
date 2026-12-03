@@ -1,6 +1,7 @@
 import { Router } from "express";
 import lookUpRoutes from './public/lookup.routes.js'
 import visitorRoutes from "./public/visitor.routes.js";
+import bookRoutes from "./public/book.routes.js";
 import authRoutes from "./public/auth.routes.js"
 import visitRoutes from "./admin/visit.routes.js";
 import { authMiddleware } from "../middleware/auth.middleware.js";
@@ -13,8 +14,8 @@ router.get("/health", (_req, res) => {
 
 //public
 router.use(lookUpRoutes);
+router.use(bookRoutes);
 router.use(visitorRoutes);
-router.use(visitRoutes);
 router.use(authRoutes);
 
 //admin
