@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"><link rel="stylesheet" href="css/styles.css">
+<title>Librarian sign in · Campus Library</title>
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <div class="brand"><span class="brand-mark" id="logo"></span>Campus Library</div>
+    <h1>Librarian sign in</h1>
+    <p>Enter your credentials to open the admin panel.</p>
+    <form id="form" novalidate>
+      <div class="field"><label for="username">Username</label><input id="username" class="input" autocomplete="username" required autofocus></div>
+      <div class="field"><label for="password">Password</label><input id="password" class="input" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="librarianId">Librarian ID</label><input id="librarianId" class="input" inputmode="numeric" pattern="[0-9]*" required><span class="hint">The number assigned to your librarian account.</span></div>
+      <button class="btn primary block lg" id="submit">Sign in</button>
+    </form>
+    <a class="back-link" href="index.html">← Back to book catalog</a>
+  </div>
+</div>
+<script type="module" src="js/login.js"></script>
+</body>
+</html>

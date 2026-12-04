@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"><link rel="stylesheet" href="css/styles.css">
+<title>Admin · Campus Library</title>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark" id="logo"></span>Campus Library</div>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <div class="sidebar-foot">
+      <div class="who"><strong id="who"></strong><span>Librarian</span></div>
+      <button class="icon-btn" id="logout" title="Sign out" aria-label="Sign out"></button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="toggleNav" title="Show or hide the sidebar" aria-label="Toggle sidebar"></button>
+      <h1 id="title"></h1>
+      <a class="btn sm" href="index.html" target="_blank" rel="noopener" id="publicLink"></a>
+    </header>
+    <main class="view" id="view"></main>
+  </div>
+</div>
+<button class="btn sm kiosk-exit" id="exitKiosk" hidden>Exit kiosk mode</button>
+<script type="module" src="js/admin/app.js"></script>
+</body>
+</html>

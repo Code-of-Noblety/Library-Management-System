@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"><link rel="stylesheet" href="css/styles.css">
+<title>Book Catalog · Campus Library</title>
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><span class="brand-mark" id="logo"></span>Campus Library</a>
+    <a class="btn sm" href="login.html">Librarian sign in</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h1>Book catalog</h1>
+    <p>Browse the collection and check which books are available before you visit the library.</p>
+  </div>
+
+  <div class="catalog">
+    <aside class="filters">
+      <div class="search" style="margin-bottom:24px">
+        <span id="searchIcon"></span>
+        <input id="search" class="input" type="search" placeholder="Search title or author" aria-label="Search books">
+      </div>
+      <h3>Genre</h3>
+      <ul class="genre-list" id="genres"></ul>
+      <h3>Availability</h3>
+      <label class="check"><input type="checkbox" id="availableOnly"> Available now only</label>
+    </aside>
+
+    <section>
+      <div class="results-bar">
+        <p class="muted" id="count" aria-live="polite"></p>
+        <select id="sort" class="select" aria-label="Sort books">
+          <option value="title">Sort: Title (A–Z)</option>
+          <option value="available">Sort: Most copies available</option>
+          <option value="newest">Sort: Newest publication</option>
+        </select>
+      </div>
+      <div id="results"><div class="loading">Loading books…</div></div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">Campus Library · Visit the library to borrow a book. Availability updates in real time.</footer>
+<script type="module" src="js/catalog.js"></script>
+</body>
+</html>
