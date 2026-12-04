@@ -1,0 +1,2 @@
+INSERT INTO BOOK_AUTHORS (bookID, authorID)
+VALUES (?, ?);

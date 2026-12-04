@@ -25,3 +25,8 @@ export const getGenres = async () => {
     const [rows] = await pool.execute(getSQL("genres/get-all-genres.sql"));
     return rows;
 };
+
+export const getPublishers = async () => {
+    const [rows] = await pool.execute(getSQL("publishers/get-all-publishers.sql"));
+    return rows;
+};
