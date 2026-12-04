@@ -3,8 +3,8 @@ import lookUpRoutes from './public/lookup.routes.js'
 import visitorRoutes from "./public/visitor.routes.js";
 import bookRoutes from "./public/book.routes.js";
 import authRoutes from "./public/auth.routes.js"
-import visitRoutes from "./admin/visit.routes.js";
 import { authMiddleware } from "../middleware/auth.middleware.js";
+import adminRoutes from "./admin/index.js";
 
 const router = Router();
 
@@ -19,6 +19,6 @@ router.use(visitorRoutes);
 router.use(authRoutes);
 
 //admin
-router.use("/admin", authMiddleware, visitRoutes)
+router.use("/admin", authMiddleware, adminRoutes)
 
 export default router;

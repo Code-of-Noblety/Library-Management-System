@@ -67,3 +67,18 @@ export const getGenres = async (req: Request, res: Response) => {
         res.status(500).json({ message: err.message, success: false });
     }
 };
+
+export const getPublishers = async (req: Request, res: Response) => {
+    try {
+        const publishers = await lookupService.getPublishers();
+
+        res.status(200).json({
+            message: "Publishers fetched successfully!",
+            success: true,
+            data: publishers
+        });
+
+    } catch (err: any) {
+        res.status(500).json({ message: err.message, success: false });
+    }
+};
