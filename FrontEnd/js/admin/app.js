@@ -1,7 +1,8 @@
 import { auth } from "../api.js";
+import { LOGIN_PAGE } from "../config.js";
 import { $, esc, icons, toast } from "../ui.js";
 
-if (!auth.valid()) location.replace("login.html");
+if (!auth.valid()) location.replace(LOGIN_PAGE);
 
 const routes = {
   dashboard: { title: "Dashboard", icon: "dashboard", group: "Overview", load: () => import("./dashboard.js") },
@@ -34,7 +35,7 @@ $("#toggleNav").addEventListener("click", () => {
   const hidden = document.body.classList.toggle("nav-hidden");
   store.set(hidden ? "1" : "0");
 });
-$("#logout").addEventListener("click", () => { auth.clear(); location.replace("login.html"); });
+$("#logout").addEventListener("click", () => { auth.clear(); location.replace(LOGIN_PAGE); });
 
 /* Kiosk mode: hides the sidebar and top bar and goes full screen (used by the entrance computer). */
 export function enterKioskMode() {

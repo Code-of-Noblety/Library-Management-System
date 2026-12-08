@@ -1,5 +1,5 @@
 // Every request the frontend makes goes through this file. The backend must follow API_CONTRACT.md.
-import { API_BASE } from "./config.js";
+import { API_BASE, LOGIN_PAGE } from "./config.js";
 
 /* ---------- Sign-in state (kept for the browser tab only) ---------- */
 const KEY = "library.auth";
@@ -23,41 +23,62 @@ export const auth = {
 };
 
 /* ---------- HTTP ---------- */
-function describeError(data, status) {
-  if (data?.message || data?.error) return data.message ?? data.error; // error text from the backend
-  if (data?.errors) return Object.values(data.errors).flat().join(" "); // validation errors
+// Every request in the app ends up in send() below: one plain fetch, then response.json().
+// Example, the same thing written out for login:
+//   const response = await fetch(API_BASE + "/api/auth/login", {
+//     method: "POST",
+//     headers: { "Content-Type": "application/json" },
+//     body: JSON.stringify({ username, password, librarianId })
+//   });
+//   const data = await response.json();
+
+function makeUrl(path, query) {
+  const params = new URLSearchParams();
+  for (const key in query) {
+    const value = query[key];
+    if (value !== undefined && value !== null && value !== "" && value !== false) params.set(key, value);
+  }
+  const text = params.toString();
+  return API_BASE + path + (text ? "?" + text : "");
+}
+
+function errorText(data, status) {
+  if (data && (data.message || data.error)) return data.message || data.error;
+  if (data && data.errors) return Object.values(data.errors).flat().join(" ");
   if (status === 401) return "Your session has expired. Please sign in again.";
   return "Something went wrong. Please try again.";
 }
 
-async function request(path, { method = "GET", query, body } = {}) {
-  const url = new URL(API_BASE + path);
-  for (const [k, v] of Object.entries(query ?? {})) {
-    if (v !== undefined && v !== null && v !== "" && v !== false) url.searchParams.set(k, v);
-  }
+async function send(method, path, query, body) {
   const headers = {};
   if (body !== undefined) headers["Content-Type"] = "application/json";
   const session = auth.get();
-  if (session?.token) headers.Authorization = `Bearer ${session.token}`;
+  if (session && session.token) headers["Authorization"] = "Bearer " + session.token;
 
-  let res;
+  let response;
   try {
-    res = await fetch(url, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    response = await fetch(makeUrl(path, query), {
+      method: method,
+      headers: headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
   } catch {
-    throw new Error("Cannot reach the server. Check that the API is running.");
+    throw new Error("Cannot reach the server. Check that the backend is running.");
   }
 
-  const data = await res.json().catch(() => null);
-  if (res.status === 401 && path !== "/api/auth/login") {
+  const data = await response.json().catch(() => null);
+
+  if (response.status === 401 && path !== "/api/auth/login") {
     auth.clear();
-    if (location.pathname.endsWith("admin.html")) location.replace("login.html");
+    if (!location.pathname.includes("login")) location.replace(LOGIN_PAGE);
   }
-  if (!res.ok) throw new Error(describeError(data, res.status));
+  // A failed request is a non-2xx status, or a body like { success: false, message: "..." }
+  if (!response.ok || (data && data.success === false)) throw new Error(errorText(data, response.status));
   return data;
 }
 
 export const api = {
-  get: (path, query) => request(path, { query }),
-  post: (path, body) => request(path, { method: "POST", body: body ?? {} }),
-  put: (path, body) => request(path, { method: "PUT", body }),
+  get: (path, query) => send("GET", path, query),
+  post: (path, body) => send("POST", path, undefined, body === undefined ? {} : body),
+  put: (path, body) => send("PUT", path, undefined, body),
 };

@@ -1,12 +1,12 @@
 # API contract
 
-What the frontend sends and expects back. Build the backend (Express or anything else) to match this and the frontend works without changes. Set the backend address in `js/config.js`.
+What the frontend sends and expects back. Build the backend (Express or anything else) to match this and the frontend works without changes. Set the backend address in `js/config.js` (use `""` if the backend serves these files itself, e.g. an Express `public` folder, so no CORS is needed).
 
 ## General rules
 
 - **Format:** JSON in and out, with `Content-Type: application/json`. JSON keys are **camelCase** exactly as written below.
 - **Auth:** `POST /api/auth/login`, `GET /api/catalog` and `GET /api/lookups` are public. Every other endpoint needs `Authorization: Bearer <token>` and must answer `401` when the token is missing, invalid or expired (the frontend then sends the user back to the login page).
-- **Errors:** any non-2xx response should be `{ "message": "Text shown to the user" }` (`{ "error": "..." }` also works). Use `400` bad input, `401` not signed in, `404` not found, `409` rule conflict (e.g. copy already borrowed).
+- **Errors:** any non-2xx response should be `{ "message": "Text shown to the user" }` (`{ "error": "..." }` also works). A 200 response with `{ "success": false, "message": "..." }` is also treated as an error. Use `400` bad input, `401` not signed in, `404` not found, `409` rule conflict (e.g. copy already borrowed).
 - **Dates** are `"YYYY-MM-DD"`, **times** are `"HH:mm:ss"` (24 hour), both in local campus time (Philippines, UTC+8). Money is a number (`20` or `20.5`).
 - **Enums are plain strings:** copy status `Available | Borrowed | Lost | Damaged`; borrow status `Borrowed | Overdue | Returned | Lost`; fine reason `Overdue | Lost | Damaged`; payment status `Unpaid | Paid`.
 - **Query strings:** every query parameter is optional. Booleans arrive as `true` and are simply left out otherwise.

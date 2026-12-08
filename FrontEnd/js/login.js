@@ -1,8 +1,9 @@
 import { api, auth } from "./api.js";
+import { ADMIN_PAGE } from "./config.js";
 import { $, icons, showError, clearError } from "./ui.js";
 
 $("#logo").innerHTML = icons.books;
-if (auth.valid()) location.replace("admin.html");
+if (auth.valid()) location.replace(ADMIN_PAGE);
 
 $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -18,7 +19,7 @@ $("#form").addEventListener("submit", async (e) => {
   try {
     const res = await api.post("/api/auth/login", { username, password, librarianId });
     auth.set(res);
-    location.replace("admin.html");
+    location.replace(ADMIN_PAGE);
   } catch (err) {
     showError(form, err.message);
     btn.disabled = false; btn.textContent = "Sign in";
