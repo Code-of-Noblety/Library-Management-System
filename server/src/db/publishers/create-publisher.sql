@@ -1,0 +1,1 @@
+INSERT INTO PUBLISHER (PublisherName) VALUES (?);

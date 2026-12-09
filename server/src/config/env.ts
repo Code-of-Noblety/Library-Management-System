@@ -12,7 +12,9 @@ for (const key of required) {
 
 export const env = {
     port: Number(process.env.PORT) || 3000,
-    clientUrl: process.env.CLIENT_URL || "http://localhost:5173",
+    clientUrls: (process.env.CLIENT_URL || "http://localhost:5500")
+    .split(",")
+    .map((u) => u.trim()),
     db: {
         host: process.env.DB_HOST!,
         port: Number(process.env.DB_PORT) || 3306,
