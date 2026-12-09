@@ -1,84 +1,37 @@
 import { Request, Response } from "express";
 import * as lookupService from "../services/lookup.service.js";
+import type { LookupKind } from "../services/lookup.service.js";
 
-export const getPrograms = async (req: Request, res: Response) => {
+export const getLookups = async (req: Request, res: Response) => {
     try {
-        const programs = await lookupService.getPrograms();
+        const lookups = await lookupService.getLookups();
 
-        res.status(200).json({
-            message: "Programs fetched successfully!",
-            success: true,
-            data: programs
-        });
+        res.status(200).json(lookups);
 
     } catch (err: any) {
-        res.status(500).json({
-            message: err.message,
-            success: false
-        });
+        console.error(err);
+        res.status(500).json({ message: "Something went wrong. Please try again." });
     }
 };
 
-export const getProgramById = async (req: Request, res: Response) => {
+export const createLookup = (kind: LookupKind) => async (req: Request, res: Response) => {
     try {
-        const id = Number(req.params.id);
+        const name = String(req.body?.name || "").trim();
 
-        if (!id) {
-            return res.status(400).json({
-                message: "Invalid ID",
-                success: false
-            });
+        if (!name) {
+            return res.status(400).json({ message: "Name is required." });
         }
 
-        const program = await lookupService.getProgramById(id);
+        const created = await lookupService.createLookup(kind, name);
 
-        res.status(200).json({
-            message: "Program fetched successfully!",
-            success: true,
-            data: program
-        });
+        res.status(201).json(created);
 
     } catch (err: any) {
-        if (err.message === "NOT_FOUND") {
-            return res.status(404).json({
-                message: "Program not found",
-                success: false
-            });
+        if (err.code === "ER_DUP_ENTRY") {
+            return res.status(409).json({ message: "That name already exists." });
         }
 
-        res.status(500).json({
-            message: err.message,
-            success: false
-        });
-    }
-};
-
-export const getGenres = async (req: Request, res: Response) => {
-    try {
-        const genres = await lookupService.getGenres();
-
-        res.status(200).json({
-            message: "Genres fetched successfully!",
-            success: true,
-            data: genres
-        });
-
-    } catch (err: any) {
-        res.status(500).json({ message: err.message, success: false });
-    }
-};
-
-export const getPublishers = async (req: Request, res: Response) => {
-    try {
-        const publishers = await lookupService.getPublishers();
-
-        res.status(200).json({
-            message: "Publishers fetched successfully!",
-            success: true,
-            data: publishers
-        });
-
-    } catch (err: any) {
-        res.status(500).json({ message: err.message, success: false });
+        console.error(err);
+        res.status(500).json({ message: "Something went wrong. Please try again." });
     }
 };

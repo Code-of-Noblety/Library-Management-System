@@ -1,10 +1,8 @@
 import { Router } from "express";
-import lookUpRoutes from './public/lookup.routes.js'
-import visitorRoutes from "./public/visitor.routes.js";
-import bookRoutes from "./public/book.routes.js";
-import authRoutes from "./public/auth.routes.js"
 import { authMiddleware } from "../middleware/auth.middleware.js";
-import adminRoutes from "./admin/index.js";
+import authRoutes from "./public/auth.routes.js";
+import lookupPublicRoutes from "./public/lookup.routes.js";
+import lookupAdminRoutes from "./admin/lookup.routes.js";
 
 const router = Router();
 
@@ -12,13 +10,12 @@ router.get("/health", (_req, res) => {
     res.json({ status: "ok" });
 });
 
-//public
-router.use(lookUpRoutes);
-router.use(bookRoutes);
-router.use(visitorRoutes);
+//public: login, lookups (GET), catalog (added in step 3)
 router.use(authRoutes);
+router.use(lookupPublicRoutes);
 
-//admin
-router.use("/admin", authMiddleware, adminRoutes)
+//requires a valid token
+router.use(authMiddleware);
+router.use(lookupAdminRoutes);
 
 export default router;

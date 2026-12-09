@@ -1,12 +1,8 @@
 import { Router } from "express";
-import { getPrograms, getProgramById, getGenres, getPublishers } from "../../controllers/lookup.controller.js";
+import { getLookups } from "../../controllers/lookup.controller.js";
 
 const router = Router();
 
-router.get("/genres", getGenres);
-router.get("/programs", getPrograms);
-router.get("/programs/:id", getProgramById);
-router.get("/publishers", getPublishers);
-
+router.get("/lookups", getLookups);
 
 export default router;

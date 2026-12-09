@@ -1,1 +1,3 @@
-SELECT programID, ProgramName FROM PROGRAM ORDER BY ProgramName
+SELECT programID AS id, ProgramName AS name
+FROM PROGRAM
+ORDER BY ProgramName;

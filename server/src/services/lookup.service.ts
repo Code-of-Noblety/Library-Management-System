@@ -1,32 +1,26 @@
 import { pool } from "../config/database.js";
 import { getSQL } from "../db/sql-loader.js";
 
-export const getPrograms = async () => {
-    const sql_command = getSQL("programs/get-all-programs.sql");
+export const getLookups = async () => {
+    const [[programs], [genres], [publishers]]: any = await Promise.all([
+        pool.execute(getSQL("programs/get-all-programs.sql")),
+        pool.execute(getSQL("genres/get-all-genres.sql")),
+        pool.execute(getSQL("publishers/get-all-publishers.sql")),
+    ]);
 
-    const [rows] = await pool.execute(sql_command);
-
-    return rows;
+    return { programs, genres, publishers };
 };
 
-export const getProgramById = async (id: number) => {
-    const sql_command = getSQL("programs/get-program-by-id.sql");
+const CREATE_SQL = {
+    programs: "programs/create-program.sql",
+    genres: "genres/create-genre.sql",
+    publishers: "publishers/create-publisher.sql",
+} as const;
 
-    const [rows]: any = await pool.execute(sql_command, [id]);
+export type LookupKind = keyof typeof CREATE_SQL;
 
-    if (rows.length === 0) {
-        throw new Error("NOT_FOUND");
-    }
+export const createLookup = async (kind: LookupKind, name: string) => {
+    const [result]: any = await pool.execute(getSQL(CREATE_SQL[kind]), [name]);
 
-    return rows[0];
-};
-
-export const getGenres = async () => {
-    const [rows] = await pool.execute(getSQL("genres/get-all-genres.sql"));
-    return rows;
-};
-
-export const getPublishers = async () => {
-    const [rows] = await pool.execute(getSQL("publishers/get-all-publishers.sql"));
-    return rows;
+    return { id: result.insertId, name };
 };
