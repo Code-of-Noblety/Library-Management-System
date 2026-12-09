@@ -1,23 +1,25 @@
 import { Request, Response } from "express";
 import * as bookService from "../services/book.service.js";
 
+const serverError = (res: Response, err: any) => {
+    console.error(err);
+    res.status(500).json({ message: "Something went wrong. Please try again." });
+};
+
+//used by both GET /api/catalog (public) and GET /api/books (admin)
 export const getBooks = async (req: Request, res: Response) => {
     try {
         const search = String(req.query.search || "").trim();
-        const genreID = Number(req.query.genreID) || 0;
+        const genreId = Number(req.query.genreId) || 0;
         const availableOnly = req.query.availableOnly === "true";
-        const sort = String(req.query.sort || "title_asc");
+        const sort = String(req.query.sort || "title");
 
-        const books = await bookService.getBooks(search, genreID, availableOnly, sort);
+        const books = await bookService.getBooks(search, genreId, availableOnly, sort);
 
-        res.status(200).json({
-            message: "Books fetched successfully!",
-            success: true,
-            data: books
-        });
+        res.status(200).json(books);
 
     } catch (err: any) {
-        res.status(500).json({ message: err.message, success: false });
+        serverError(res, err);
     }
 };
 
@@ -26,91 +28,83 @@ export const getBookById = async (req: Request, res: Response) => {
         const id = Number(req.params.id);
 
         if (!id) {
-            return res.status(400).json({ message: "Invalid ID", success: false });
+            return res.status(400).json({ message: "Invalid book ID." });
         }
 
-        const book = await bookService.getBookById(id);
-
-        res.status(200).json({
-            message: "Book fetched successfully!",
-            success: true,
-            data: book
-        });
+        res.status(200).json(await bookService.getBookById(id));
 
     } catch (err: any) {
         if (err.message === "NOT_FOUND") {
-            return res.status(404).json({ message: "Book not found", success: false });
+            return res.status(404).json({ message: "Book not found." });
         }
 
-        res.status(500).json({ message: err.message, success: false });
+        serverError(res, err);
     }
 };
 
 export const createBook = async (req: Request, res: Response) => {
     try {
-        const {
-            title, authors, publisherID, genreID, edition,
-            publicationYear, isbn, numberOfCopies, coverImageUrl
-        } = req.body ?? {};
+        const b = req.body ?? {};
 
-        const copies = Number(numberOfCopies ?? 1);
+        const title = String(b.title || "").trim();
+        const isbn = String(b.isbn || "").trim();
+        const publicationYear = Number(b.publicationYear);
+        const publisherId = Number(b.publisherId);
+        const genreId = Number(b.genreId);
+        const copyCount = Number(b.copyCount ?? 1);
 
-        if (!title?.trim() || !authors?.trim() || !isbn?.trim() ||
-            !Number(publisherID) || !Number(genreID) || !Number(publicationYear)) {
-            return res.status(400).json({
-                message: "Please fill in all required fields",
-                success: false
-            });
+        const authors = Array.isArray(b.authors)
+            ? b.authors.map((a: any) => ({
+                firstName: String(a?.firstName || "").trim(),
+                middleName: String(a?.middleName || "").trim() || null,
+                lastName: String(a?.lastName || "").trim(),
+            }))
+            : [];
+
+        if (!title || !isbn) {
+            return res.status(400).json({ message: "Title and ISBN are required." });
         }
 
-        if (!Number.isInteger(copies) || copies < 1 || copies > 50) {
-            return res.status(400).json({
-                message: "Number of copies must be between 1 and 50",
-                success: false
-            });
+        if (!(publicationYear >= 1000 && publicationYear <= 2100)) {
+            return res.status(400).json({ message: "Enter a valid publication year." });
         }
 
-        const result = await bookService.createBook({
-            title: title.trim(),
+        if (!publisherId || !genreId) {
+            return res.status(400).json({ message: "Select a publisher and a genre." });
+        }
+
+        if (authors.length === 0 || authors.some((a: any) => !a.firstName || !a.lastName)) {
+            return res.status(400).json({ message: "Each author needs a first and last name." });
+        }
+
+        if (!Number.isInteger(copyCount) || copyCount < 1 || copyCount > 50) {
+            return res.status(400).json({ message: "Copies must be between 1 and 50." });
+        }
+
+        const book = await bookService.createBook({
+            title,
+            isbn,
+            publicationYear,
+            edition: String(b.edition || "").trim() || null,
+            coverImageUrl: String(b.coverImageUrl || "").trim() || null,
+            publisherId,
+            genreId,
             authors,
-            publisherID: Number(publisherID),
-            genreID: Number(genreID),
-            edition: edition?.trim() || null,
-            publicationYear: Number(publicationYear),
-            isbn: isbn.trim(),
-            numberOfCopies: copies,
-            coverImageUrl: coverImageUrl?.trim() || null
+            copyCount,
         });
 
-        res.status(201).json({
-            message: "Book added successfully!",
-            success: true,
-            data: result
-        });
+        res.status(201).json(book);
 
     } catch (err: any) {
-        if (err.message === "INVALID_AUTHORS") {
-            return res.status(400).json({
-                message: "Each author needs a first and last name, separated by commas",
-                success: false
-            });
-        }
-
         if (err.code === "ER_DUP_ENTRY") {
-            return res.status(409).json({
-                message: "A book with this ISBN already exists",
-                success: false
-            });
+            return res.status(409).json({ message: "A book with this ISBN already exists." });
         }
 
         if (err.code === "ER_NO_REFERENCED_ROW_2") {
-            return res.status(400).json({
-                message: "Invalid publisher or genre",
-                success: false
-            });
+            return res.status(400).json({ message: "Invalid publisher or genre." });
         }
 
-        res.status(500).json({ message: err.message, success: false });
+        serverError(res, err);
     }
 };
 
@@ -119,19 +113,17 @@ export const getBookCopies = async (req: Request, res: Response) => {
         const id = Number(req.params.id);
 
         if (!id) {
-            return res.status(400).json({ message: "Invalid ID", success: false });
+            return res.status(400).json({ message: "Invalid book ID." });
         }
 
-        const copies = await bookService.getCopies(id);
-
-        res.status(200).json({
-            message: "Copies fetched successfully!",
-            success: true,
-            data: copies
-        });
+        res.status(200).json(await bookService.getCopies(id));
 
     } catch (err: any) {
-        res.status(500).json({ message: err.message, success: false });
+        if (err.message === "NOT_FOUND") {
+            return res.status(404).json({ message: "Book not found." });
+        }
+
+        serverError(res, err);
     }
 };
 
@@ -140,22 +132,16 @@ export const addBookCopy = async (req: Request, res: Response) => {
         const id = Number(req.params.id);
 
         if (!id) {
-            return res.status(400).json({ message: "Invalid ID", success: false });
+            return res.status(400).json({ message: "Invalid book ID." });
         }
 
-        const copy = await bookService.addCopy(id);
-
-        res.status(201).json({
-            message: "Copy added!",
-            success: true,
-            data: copy
-        });
+        res.status(201).json(await bookService.addCopy(id));
 
     } catch (err: any) {
         if (err.code === "ER_NO_REFERENCED_ROW_2") {
-            return res.status(404).json({ message: "Book not found", success: false });
+            return res.status(404).json({ message: "Book not found." });
         }
 
-        res.status(500).json({ message: err.message, success: false });
+        serverError(res, err);
     }
 };

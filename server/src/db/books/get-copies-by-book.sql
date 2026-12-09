@@ -1,7 +1,4 @@
-SELECT
-    copyID,
-    CONCAT('C', bookID, '-', ROW_NUMBER() OVER (PARTITION BY bookID ORDER BY copyID)) AS CopyCode,
-    Status
+SELECT copyID AS copyId, bookID AS bookId, Status AS status
 FROM BOOK_COPIES
 WHERE bookID = ?
 ORDER BY copyID;

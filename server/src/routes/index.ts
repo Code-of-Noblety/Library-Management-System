@@ -2,7 +2,9 @@ import { Router } from "express";
 import { authMiddleware } from "../middleware/auth.middleware.js";
 import authRoutes from "./public/auth.routes.js";
 import lookupPublicRoutes from "./public/lookup.routes.js";
+import catalogRoutes from "./public/catalog.routes.js";
 import lookupAdminRoutes from "./admin/lookup.routes.js";
+import bookRoutes from "./admin/book.routes.js";
 
 const router = Router();
 
@@ -10,12 +12,14 @@ router.get("/health", (_req, res) => {
     res.json({ status: "ok" });
 });
 
-//public: login, lookups (GET), catalog (added in step 3)
+// public
 router.use(authRoutes);
 router.use(lookupPublicRoutes);
+router.use(catalogRoutes);
 
-//requires a valid token
+// everything below requires a valid token
 router.use(authMiddleware);
 router.use(lookupAdminRoutes);
+router.use(bookRoutes);
 
 export default router;

@@ -9,10 +9,7 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction) 
     console.log("Header value starts with Bearer:", header?.startsWith("Bearer "));
 
     if (!header || !header.startsWith("Bearer ")) {
-        return res.status(400).json({
-        message: "Not logged in",
-        success: false
-        });
+        return res.status(401).json({ message: "Not signed in." });
     }
 
     try {
@@ -26,9 +23,6 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction) 
         next();
 
     } catch {
-        return res.status(400).json({
-            message: "Session expired. Please sign in again.",
-            success: false
-        });
+        return res.status(401).json({ message: "Your session has expired. Please sign in again." });
     }
 }
