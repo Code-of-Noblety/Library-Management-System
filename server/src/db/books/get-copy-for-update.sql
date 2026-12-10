@@ -1,0 +1,4 @@
+SELECT copyID, Status
+FROM BOOK_COPIES
+WHERE copyID = ?
+FOR UPDATE;

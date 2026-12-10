@@ -1,0 +1,4 @@
+SELECT transactionID, copyID, Status
+FROM BORROW_TRANSACTIONS
+WHERE transactionID = ?
+FOR UPDATE;
