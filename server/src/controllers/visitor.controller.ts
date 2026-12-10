@@ -2,87 +2,128 @@ import { Request, Response } from "express";
 import * as visitorService from "../services/visitor.service.js";
 
 const TIME_FORMAT = /^\d{2}:\d{2}(:\d{2})?$/;
+const DATE_FORMAT = /^\d{4}-\d{2}-\d{2}$/;
 
-export const checkInStudent = async (req: Request, res: Response) => {
+const serverError = (res: Response, err: any) => {
+    console.error(err);
+    res.status(500).json({ message: "Something went wrong. Please try again." });
+};
+
+export const getVisits = async (req: Request, res: Response) => {
     try {
-        const { studentNumber, expectedTimeout } = req.body;
+        const date = String(req.query.date || "");
+        const status = String(req.query.status || "");
 
-        if (!studentNumber || !TIME_FORMAT.test(expectedTimeout)) {
-            return res.status(400).json({
-                message: "Student ID and leave time are required",
-                success: false
-            });
+        if (date && !DATE_FORMAT.test(date)) {
+            return res.status(400).json({ message: "Date must be YYYY-MM-DD." });
         }
 
-        const visit = await visitorService.checkIn(studentNumber, expectedTimeout);
+        if (status && status !== "Inside" && status !== "Left") {
+            return res.status(400).json({ message: "Status must be Inside or Left." });
+        }
 
-        res.status(201).json({
-            message: "Checked in!",
-            success: true,
-            data: visit
+        const visits = await visitorService.getVisits({
+            date,
+            programId: Number(req.query.programId) || 0,
+            status,
+            search: String(req.query.search || "").trim(),
+            sort: String(req.query.sort || "timein"),
         });
 
+        res.status(200).json(visits);
+
     } catch (err: any) {
-        if (err.message === "NOT_FOUND") {
-            return res.status(404).json({
-                message: "Student not registered. Use 'First time here'.",
-                success: false
-            });
-        }
-
-        if (err.message === "ALREADY_INSIDE") {
-            return res.status(409).json({
-                message: "You are already checked in",
-                success: false
-            });
-        }
-
-        res.status(500).json({ message: err.message, success: false });
+        serverError(res, err);
     }
 };
 
-export const registerStudent = async (req: Request, res: Response) => {
+export const checkInStudent = async (req: Request, res: Response) => {
     try {
-        const {
-            studentNumber, firstName, middleName, lastName,
-            programID, yearAndSection, expectedTimeout
-        } = req.body;
+        const studentId = String(req.body?.studentId || "").trim();
+        const timeOut = String(req.body?.timeOut || "");
 
-        if (!studentNumber || !firstName || !lastName || !programID ||
-            !yearAndSection || !TIME_FORMAT.test(expectedTimeout)) {
-            return res.status(400).json({
-                message: "Please fill in all required fields",
-                success: false
-            });
+        if (!studentId || !TIME_FORMAT.test(timeOut)) {
+            return res.status(400).json({ message: "Student ID and leave time are required." });
+        }
+
+        res.status(201).json(await visitorService.checkIn(studentId, timeOut));
+
+    } catch (err: any) {
+        if (err.message === "STUDENT_NOT_FOUND") {
+            return res.status(404).json({ message: "Student not found." });
+        }
+
+        if (err.message === "INVALID_TIME") {
+            return res.status(400).json({ message: "Leave time must be later than the current time." });
+        }
+
+        if (err.message === "ALREADY_INSIDE") {
+            return res.status(409).json({ message: "This student is already checked in." });
+        }
+
+        serverError(res, err);
+    }
+};
+
+export const registerAndCheckIn = async (req: Request, res: Response) => {
+    try {
+        const b = req.body ?? {};
+
+        const studentNumber = String(b.studentId || "").trim();
+        const firstName = String(b.firstName || "").trim();
+        const lastName = String(b.lastName || "").trim();
+        const yearSection = String(b.yearSection || "").trim();
+        const programId = Number(b.programId);
+        const timeOut = String(b.timeOut || "");
+
+        if (!studentNumber || studentNumber.length > 30) {
+            return res.status(400).json({ message: "Enter a valid student ID." });
+        }
+
+        if (!firstName || !lastName) {
+            return res.status(400).json({ message: "First and last name are required." });
+        }
+
+        if (!programId) {
+            return res.status(400).json({ message: "Select a program." });
+        }
+
+        if (!yearSection || yearSection.length > 10) {
+            return res.status(400).json({ message: "Enter the year and section." });
+        }
+
+        if (!TIME_FORMAT.test(timeOut)) {
+            return res.status(400).json({ message: "Leave time is required." });
         }
 
         const visit = await visitorService.registerAndCheckIn(
-            { studentNumber, firstName, middleName, lastName, programID: Number(programID), yearAndSection },
-            expectedTimeout
+            {
+                studentNumber,
+                firstName,
+                middleName: String(b.middleName || "").trim() || null,
+                lastName,
+                programId,
+                yearSection,
+            },
+            timeOut
         );
 
-        res.status(201).json({
-            message: "Registered and checked in!",
-            success: true,
-            data: visit
-        });
+        res.status(201).json(visit);
 
     } catch (err: any) {
+        if (err.message === "INVALID_TIME") {
+            return res.status(400).json({ message: "Leave time must be later than the current time." });
+        }
+
         if (err.code === "ER_DUP_ENTRY") {
-            return res.status(409).json({
-                message: "This Student ID is already registered. Use 'I'm registered'.",
-                success: false
-            });
+            return res.status(409).json({ message: "This student ID is already registered." });
         }
 
         if (err.code === "ER_NO_REFERENCED_ROW_2") {
-            return res.status(400).json({
-                message: "Invalid program",
-                success: false
-            });
+            return res.status(400).json({ message: "Invalid program." });
         }
 
-        res.status(500).json({ message: err.message, success: false });
+        serverError(res, err);
     }
 };
 
@@ -91,21 +132,20 @@ export const checkOutVisit = async (req: Request, res: Response) => {
         const id = Number(req.params.id);
 
         if (!id) {
-            return res.status(400).json({ message: "Invalid ID", success: false });
+            return res.status(400).json({ message: "Invalid visit ID." });
         }
 
-        await visitorService.checkOut(id);
-
-        res.status(200).json({ message: "Checked out!", success: true });
+        res.status(200).json(await visitorService.checkOut(id));
 
     } catch (err: any) {
         if (err.message === "NOT_FOUND") {
-            return res.status(404).json({
-                message: "Visit not found or already checked out",
-                success: false
-            });
+            return res.status(404).json({ message: "Visit not found." });
         }
 
-        res.status(500).json({ message: err.message, success: false });
+        if (err.message === "ALREADY_LEFT") {
+            return res.status(409).json({ message: "This student has already left." });
+        }
+
+        serverError(res, err);
     }
 };

@@ -1,4 +1,3 @@
-SELECT studentID, studentNumber,
-        CONCAT_WS(' ', FirstName, MiddleName, LastName) AS FullName
+SELECT studentID
 FROM STUDENT
 WHERE studentNumber = ?;

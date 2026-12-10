@@ -1,8 +1,13 @@
 import { Router } from "express";
-import { checkOutVisit } from "../../controllers/visitor.controller.js";
+import {
+    getVisits, checkInStudent, registerAndCheckIn, checkOutVisit
+} from "../../controllers/visitor.controller.js";
 
 const router = Router();
 
-router.patch("/visits/:id/check-out", checkOutVisit);
+router.get("/visits", getVisits);
+router.post("/visits/check-in", checkInStudent);
+router.post("/visits/register-and-check-in", registerAndCheckIn);
+router.post("/visits/:id/check-out", checkOutVisit);
 
 export default router;
