@@ -1,0 +1,1 @@
+SELECT CAST(? AS TIME) > CURTIME() AS valid;

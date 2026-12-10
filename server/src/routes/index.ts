@@ -5,6 +5,8 @@ import lookupPublicRoutes from "./public/lookup.routes.js";
 import catalogRoutes from "./public/catalog.routes.js";
 import lookupAdminRoutes from "./admin/lookup.routes.js";
 import bookRoutes from "./admin/book.routes.js";
+import visitRoutes from "./admin/visit.routes.js";
+import studentRoutes from "./admin/student.routes.js";
 
 const router = Router();
 
@@ -21,5 +23,7 @@ router.use(catalogRoutes);
 router.use(authMiddleware);
 router.use(lookupAdminRoutes);
 router.use(bookRoutes);
+router.use(visitRoutes);
+router.use(studentRoutes);
 
 export default router;
