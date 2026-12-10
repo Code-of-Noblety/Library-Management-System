@@ -1,0 +1,3 @@
+UPDATE BOOK_COPIES
+SET Status = ?
+WHERE copyID = ?;

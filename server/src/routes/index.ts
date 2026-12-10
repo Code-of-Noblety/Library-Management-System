@@ -7,6 +7,7 @@ import lookupAdminRoutes from "./admin/lookup.routes.js";
 import bookRoutes from "./admin/book.routes.js";
 import visitRoutes from "./admin/visit.routes.js";
 import studentRoutes from "./admin/student.routes.js";
+import borrowingRoutes from "./admin/borrowing.routes.js";
 
 const router = Router();
 
@@ -25,5 +26,6 @@ router.use(lookupAdminRoutes);
 router.use(bookRoutes);
 router.use(visitRoutes);
 router.use(studentRoutes);
+router.use(borrowingRoutes);
 
 export default router;
