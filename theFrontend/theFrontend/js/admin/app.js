@@ -1,12 +1,12 @@
 import { auth } from "../api.js";
-import { LOGIN_PAGE } from "../config.js";
+import { LOGIN_PAGE, KIOSK_PAGE } from "../config.js";
 import { $, esc, icons, toast } from "../ui.js";
 
 if (!auth.valid()) location.replace(LOGIN_PAGE);
 
 const routes = {
   dashboard: { title: "Dashboard", icon: "dashboard", group: "Overview", load: () => import("./dashboard.js") },
-  kiosk:     { title: "Visit kiosk", icon: "kiosk", group: "Library", load: () => import("./kiosk.js") },
+  kiosk:     { title: "Visit kiosk", icon: "kiosk", group: "Library", href: KIOSK_PAGE },   // opens the separate kiosk page
   visits:    { title: "Visit logs", icon: "visits", group: "Library", load: () => import("./visits.js") },
   books:     { title: "Books", icon: "books", group: "Collection", load: () => import("./books.js") },
   borrowing: { title: "Borrowing", icon: "borrowing", group: "Collection", load: () => import("./borrowing.js") },
@@ -25,6 +25,7 @@ let lastGroup = "";
 $("#nav").innerHTML = Object.entries(routes).map(([key, r]) => {
   const label = r.group !== lastGroup ? `<div class="nav-label">${esc(r.group)}</div>` : "";
   lastGroup = r.group;
+  if (r.href) return `${label}<a href="${r.href}" target="_blank" rel="noopener">${icons[r.icon]}<span>${esc(r.title)}</span>${icons.external}</a>`;
   return `${label}<a href="#/${key}" data-route="${key}">${icons[r.icon]}<span>${esc(r.title)}</span></a>`;
 }).join("");
 
@@ -37,28 +38,13 @@ $("#toggleNav").addEventListener("click", () => {
 });
 $("#logout").addEventListener("click", () => { auth.clear(); location.replace(LOGIN_PAGE); });
 
-/* Kiosk mode: hides the sidebar and top bar and goes full screen (used by the entrance computer). */
-export function enterKioskMode() {
-  document.body.classList.add("kiosk-mode");
-  $("#exitKiosk").hidden = false;
-  document.documentElement.requestFullscreen?.().catch(() => {});
-}
-export function exitKioskMode() {
-  document.body.classList.remove("kiosk-mode");
-  $("#exitKiosk").hidden = true;
-  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-}
-$("#exitKiosk").addEventListener("click", exitKioskMode);
-document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) exitKioskMode(); });
-window.addEventListener("hashchange", () => { if (document.body.classList.contains("kiosk-mode")) exitKioskMode(); });
-window.libraryKiosk = { enterKioskMode };
-
 /* ---------- Router ---------- */
 let cleanup = null;
 async function show() {
   const key = location.hash.replace("#/", "") || "dashboard";
-  const route = routes[key] ?? routes.dashboard;
-  const active = routes[key] ? key : "dashboard";
+  const found = routes[key]?.load ? routes[key] : null;
+  const route = found ?? routes.dashboard;
+  const active = found ? key : "dashboard";
 
   cleanup?.(); cleanup = null;
   document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.route === active));

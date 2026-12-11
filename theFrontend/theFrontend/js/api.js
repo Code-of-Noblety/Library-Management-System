@@ -1,5 +1,5 @@
 // Every request the frontend makes goes through this file. The backend must follow API_CONTRACT.md.
-import { API_BASE, LOGIN_PAGE } from "./config.js";
+import { API_BASE, LOGIN_PAGE, KIOSK_PAGE } from "./config.js";
 
 /* ---------- Sign-in state (kept for the browser tab only) ---------- */
 const KEY = "library.auth";
@@ -70,7 +70,9 @@ async function send(method, path, query, body) {
 
   if (response.status === 401 && path !== "/api/auth/login") {
     auth.clear();
-    if (!location.pathname.includes("login")) location.replace(LOGIN_PAGE);
+    if (!location.pathname.includes("login")) {
+      location.replace(location.pathname.includes("kiosk") ? LOGIN_PAGE + "?next=" + KIOSK_PAGE : LOGIN_PAGE);
+    }
   }
   // A failed request is a non-2xx status, or a body like { success: false, message: "..." }
   if (!response.ok || (data && data.success === false)) throw new Error(errorText(data, response.status));

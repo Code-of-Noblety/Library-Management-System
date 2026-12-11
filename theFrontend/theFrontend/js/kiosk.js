@@ -1,5 +1,5 @@
-import { api } from "../api.js";
-import { $, $$, esc, icons, toast, typeahead, fmtTime, fmtDate, showError, clearError } from "../ui.js";
+import { api } from "./api.js";
+import { $, $$, esc, icons, toast, typeahead, fmtTime, fmtDate, showError, clearError } from "./ui.js";
 
 const pad = (n) => String(n).padStart(2, "0");
 const hm = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -28,7 +28,7 @@ export async function render(root) {
         </div>
         <div id="panel"></div>
       </div>
-      <div class="kiosk-actions"><button class="btn" id="full">${icons.maximize} Enter full screen kiosk mode</button></div>
+      <div class="kiosk-actions"><button class="btn" id="full">${icons.maximize} Full screen</button></div>
     </div>`;
 
   /* Live clock: date and time in are filled in automatically by the server on check-in. */
@@ -171,7 +171,7 @@ export async function render(root) {
   }
 
   $$(".tab", root).forEach((t) => t.addEventListener("click", () => { picked = null; show(t.dataset.tab); }));
-  $("#full").addEventListener("click", () => window.libraryKiosk?.enterKioskMode());
+  $("#full").addEventListener("click", () => document.documentElement.requestFullscreen?.().catch(() => {}));
   show("returning");
 
   return () => { clearInterval(clock); clearTimeout(resetTimer); };

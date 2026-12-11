@@ -21,9 +21,10 @@ ES modules need a web server; double-clicking the file (file://) will not work.
 |---|---|---|
 | `index.html` | Public | Book catalog: search, genre list, availability filter, sorting, grouped by genre |
 | `login.html` | Librarian | Username + password + librarian ID |
-| `admin.html` | Librarian | Dashboard, Visit kiosk, Visit logs, Books, Borrowing, Fines |
+| `admin.html` | Librarian | Dashboard, Visit logs, Books, Borrowing, Fines, Programs & lists |
+| `kiosk.html` | Entrance computer | Visit check-in only (separate from the admin panel) |
 
-The visit kiosk lives inside the admin panel: sign in on the entrance computer, open **Visit kiosk**, and press *Enter full screen kiosk mode* (hides the sidebar and top bar). The sidebar can also be hidden with the menu button.
+The visit kiosk is its own page, `kiosk.html`. A librarian signs in once on the entrance computer (it redirects to `login.html?next=kiosk.html` and returns to the kiosk), then presses *Full screen*. It has no sidebar and no link to the admin panel. The admin sidebar and Visit logs page have a link that opens the kiosk in a new tab.
 
 ## Structure
 ```
@@ -34,5 +35,7 @@ js/ui.js                helpers: modals, toasts, typeahead, formatting, icons
 js/catalog.js           public catalog
 js/login.js             login
 js/admin/app.js         admin shell + router
+js/kiosk-page.js        kiosk.html entry point
+js/kiosk.js             the kiosk check-in screen
 js/admin/*.js           one file per admin page (+ modals.js shared dialogs)
 ```

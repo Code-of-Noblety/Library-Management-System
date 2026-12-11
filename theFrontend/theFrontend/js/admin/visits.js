@@ -1,4 +1,5 @@
 import { api } from "../api.js";
+import { KIOSK_PAGE } from "../config.js";
 import { $, esc, icons, fmtTime, fmtDate, todayISO, badge, debounce, toast } from "../ui.js";
 
 export async function render(root) {
@@ -8,7 +9,7 @@ export async function render(root) {
   root.innerHTML = `
     <div class="view-head">
       <div><h2>Visit logs</h2><p>Every library check-in for the selected day.</p></div>
-      <a class="btn primary" href="#/kiosk">${icons.plus} Check in a student</a>
+      <a class="btn primary" href="${KIOSK_PAGE}" target="_blank" rel="noopener">${icons.plus} Check in a student</a>
     </div>
     <div class="card">
       <div class="toolbar">

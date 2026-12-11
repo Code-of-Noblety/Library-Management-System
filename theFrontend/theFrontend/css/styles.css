@@ -196,11 +196,6 @@ td.actions .btn + .btn { margin-left: 6px; }
 .view-head p { color: var(--muted); margin-top: 2px; }
 body.nav-hidden .app { grid-template-columns: 1fr; }
 body.nav-hidden .sidebar { display: none; }
-body.kiosk-mode .app { grid-template-columns: 1fr; }
-body.kiosk-mode .sidebar, body.kiosk-mode .topbar { display: none; }
-body.kiosk-mode .view { max-width: none; padding: 40px 24px; }
-.kiosk-exit { position: fixed; top: 12px; right: 12px; z-index: 50; opacity: .5; }
-.kiosk-exit:hover { opacity: 1; }
 
 /* Dashboard */
 .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 24px; }
@@ -212,7 +207,12 @@ body.kiosk-mode .view { max-width: none; padding: 40px 24px; }
 .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .card-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--border); }
 
-/* Kiosk */
+/* Kiosk page (kiosk.html) */
+.kiosk-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.kiosk-top { height: 60px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+.kiosk-main { flex: 1; padding: 40px 24px; }
+.kiosk-signout { opacity: .45; }
+.kiosk-signout:hover { opacity: 1; }
 .kiosk { max-width: 600px; margin: 0 auto; }
 .kiosk-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
 .kiosk-head p { color: var(--muted); margin-top: 2px; }

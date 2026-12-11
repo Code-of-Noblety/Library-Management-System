@@ -5,3 +5,4 @@ export const API_BASE = "http://localhost:3000";
 // Page addresses used for redirects. Change them if the backend serves pages on routes like "/login" and "/home".
 export const LOGIN_PAGE = "login.html";
 export const ADMIN_PAGE = "admin.html";
+export const KIOSK_PAGE = "kiosk.html";
