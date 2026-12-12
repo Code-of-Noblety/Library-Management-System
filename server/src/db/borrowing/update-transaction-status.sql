@@ -1,0 +1,3 @@
+UPDATE BORROW_TRANSACTIONS
+SET Status = ?
+WHERE transactionID = ?;

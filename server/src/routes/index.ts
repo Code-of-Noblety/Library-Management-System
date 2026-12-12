@@ -8,6 +8,7 @@ import bookRoutes from "./admin/book.routes.js";
 import visitRoutes from "./admin/visit.routes.js";
 import studentRoutes from "./admin/student.routes.js";
 import borrowingRoutes from "./admin/borrowing.routes.js";
+import fineRoutes from "./admin/fine.routes.js";
 
 const router = Router();
 
@@ -15,17 +16,17 @@ router.get("/health", (_req, res) => {
     res.json({ status: "ok" });
 });
 
-// public
+//public
 router.use(authRoutes);
 router.use(lookupPublicRoutes);
 router.use(catalogRoutes);
 
-// everything below requires a valid token
 router.use(authMiddleware);
 router.use(lookupAdminRoutes);
 router.use(bookRoutes);
 router.use(visitRoutes);
 router.use(studentRoutes);
 router.use(borrowingRoutes);
+router.use(fineRoutes);
 
 export default router;
