@@ -9,6 +9,7 @@ import visitRoutes from "./admin/visit.routes.js";
 import studentRoutes from "./admin/student.routes.js";
 import borrowingRoutes from "./admin/borrowing.routes.js";
 import fineRoutes from "./admin/fine.routes.js";
+import reportRoutes from "./admin/report.routes.js";
 
 const router = Router();
 
@@ -28,5 +29,6 @@ router.use(visitRoutes);
 router.use(studentRoutes);
 router.use(borrowingRoutes);
 router.use(fineRoutes);
+router.use(reportRoutes);
 
 export default router;
