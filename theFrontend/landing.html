@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" class="clamp-[text,base,3xl] scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./css/output.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+  <title>Library Landing Page</title>
+</head>
+
+<body>
+  <nav class="w-full bg-white shadow-sm sticky top-0 z-50 px-[3%] py-1">
+    <div class="max-w-7xl mx-auto px-4 md:px-5 text-[#14532D]">
+      <div class="navbar min-h-0 py-2 px-0">
+        <div class="flex items-center justify-between w-full gap-4 lg:gap-6">
+          <div class="flex items-center gap-3 min-w-0 shrink-0">
+            <img class="w-12 h-12 md:w-14 md:h-14 object-contain shrink-0" src="src/image/Cavite_State_University_(CvSU).png" alt="CvSU logo">
+            <div class="hidden lg:block">
+              <h2 class="text-xl font-bold leading-tight">CvSU Library</h2>
+              <h2 class="text-sm font-medium leading-tight text-[#14532D]/80">Cavite State University - Bacoor Campus</h2>
+            </div>
+
+            <div class="lg:hidden">
+              <h2 class="font-black leading-tight">CvSU Library</h2>
+              <h2 class="text-sm leading-tight">Bacoor Campus</h2>
+            </div>
+          </div>
+
+          <div class="dropdown dropdown-end md:hidden">
+            <div tabindex="0" role="button" class="btn btn-ghost btn-square" aria-label="Open menu">
+              <i class="fa-solid fa-bars text-lg text-[#14532D]"></i>
+            </div>
+            <ul tabindex="0" class="menu dropdown-content bg-white rounded-box z-60 mt-3 w-48 p-2 shadow-lg">
+              <li><a href="#home" class="text-sm font-medium">Home</a></li>
+              <li><a href="#about" class="text-sm font-medium">About</a></li>
+              <li><a href="#services" class="text-sm font-medium">Services</a></li>
+              <li><a href="#contacts" class="text-sm font-medium">Contacts</a></li>
+            </ul>
+          </div>
+
+          <div class="hidden md:flex flex-1 justify-end items-center gap-1 lg:gap-4">
+            <a href="#home" class="btn btn-ghost py-2 px-3 lg:px-4 text-sm font-medium text-[#14532D]">Home</a>
+            <a href="#about" class="btn btn-ghost py-2 px-3 lg:px-4 text-sm font-medium text-[#14532D]">About</a>
+            <a href="#services" class="btn btn-ghost py-2 px-3 lg:px-4 text-sm font-medium text-[#14532D]">Services</a>
+            <a href="#contacts" class="btn btn-ghost py-2 px-3 lg:px-4 text-sm font-medium text-[#14532D]">Contacts</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="hero min-h-[calc(100svh-5rem)] scroll-mt-20 md:scroll-mt-32 bg-cover bg-center" style="background-image: url(./src/image/hero-library.jpg);">
+      <div class="hero-overlay bg-black/60 md:bg-linear-to-r md:from-black/40 md:via-black/10 md:to-transparent"></div>
+      <div class="hero-content w-full max-w-7xl justify-start px-[8%] 2xl:px-20 py-16">
+        <div class="max-w-lg grid gap-6 text-white">
+          <p class="text-base md:text-xl font-semibold leading-relaxed tracking-wide text-shadow-lg">Cavite State University <br>Bacoor Campus</p>
+          <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight text-shadow-lg">Library System</h1>
+          <p class="max-w-md text-base md:text-lg leading-relaxed text-white/90 text-shadow-lg">Discover knowledge. Explore resources. Empower your academic journey.</p>
+          <div class="flex flex-wrap gap-3 mt-2">
+            <a href="#services" class="btn btn-outline min-w-32 border-white text-white shadow-lg transition-all duration-200 hover:bg-white hover:text-[#14532D] active:scale-95"> Explore </a>
+            <a href="" class="btn min-w-32 border-none bg-[#14532D] text-white shadow-lg transition-all duration-200 hover:bg-[#166534] active:scale-95"> Get Started </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-12 h-[full] bg-[#14532D] scroll-mt-20 md:scroll-mt-32">
+      <div class="container">
+        <div class="px-[8%] text-white">
+          <h2 class="clamp-[text,3xl,7xl] font-black">About</h2>
+          <p class="my-5 ml-3 opacity-80 indent-8 text-justify clamp-[text,base,lg] clamp-[leading,5,10]"> <span class="font-bold">Cavite State University – Bacoor Campus Library</span> serves as center for students, lecturers and personnel to learn and expand their knowledge. We strive to ensure that individuals can easily obtain resources such as books to further enhance their studies. Our library provides a secure and peaceful environment for people to utilise to further develop their knowledge and accomplish targets relating to their education. </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="mx-[10%] grid gap-5 py-12 text-[#14532D] scroll-mt-20 md:scroll-mt-32">
+      <h2 class="clamp-[text,3xl,7xl] font-bold">Library Services</h2>
+
+      <div class="my-3 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div class="card flex flex-col gap-3 p-7 shadow-md border border-[#14532D] h-full">
+          <i class="fa-solid fa-book-atlas text-5xl"></i>
+          <h4 class="font-bold clamp-[text,xl,3xl] min-h-16 flex items-center">Reference Service</h4>
+          <p class="indent-5 opacity-85">Find reliable information and receive guidance from library staff to support your studies and learning.</p>
+        </div>
+
+        <div class="card flex flex-col gap-3 p-7 shadow-md border border-[#14532D] h-full">
+          <i class="fa-solid fa-people-arrows text-5xl"></i>
+          <h4 class="font-bold clamp-[text,xl,3xl] min-h-16 flex items-center">Circulation Service</h4>
+          <p class="indent-5 opacity-85">Borrow, return, and renew library books easily while following the library rules and borrowing policies.</p>
+        </div>
+
+        <div class="card flex flex-col gap-3 p-7 shadow-md border border-[#14532D] h-full">
+          <i class="fa-solid fa-book-open-reader text-5xl"></i>
+          <h4 class="font-bold clamp-[text,xl,3xl] min-h-16 flex items-center">Reading Area</h4>
+          <p class="indent-5 opacity-85">Enjoy a quiet and comfortable space for reading, studying, reviewing lessons, and completing school activities.</p>
+        </div>
+
+        <div class="card flex flex-col gap-3 p-7 shadow-md border border-[#14532D] h-full">
+          <i class="fa-solid fa-tower-broadcast text-5xl"></i>
+          <h4 class="font-bold clamp-[text,xl,3xl] min-h-16 flex items-center">Internet and Computer Access</h4>
+          <p class="indent-5 opacity-85">Access computers and internet services to complete schoolwork, conduct research, and explore online learning resources.</p>
+        </div>
+
+        <div class="card flex flex-col gap-3 p-7 shadow-md border border-[#14532D] h-full">
+          <i class="fa-solid fa-print text-5xl"></i>
+          <h4 class="font-bold clamp-[text,xl,3xl] min-h-16 flex items-center">Printing</h4>
+          <p class="indent-5 opacity-85">Print important school documents, assignments, and learning materials within the allowed number of pages provided.</p>
+        </div>
+
+        <div class="card flex flex-col gap-3 p-7 shadow-md border border-[#14532D] h-full">
+          <i class="fa-solid fa-mobile-screen text-5xl"></i>
+          <h4 class="font-bold clamp-[text,xl,3xl] min-h-16 flex items-center">Digital library service</h4>
+          <p class="indent-5 opacity-85">Explore digital books, online journals, and electronic learning materials to support your studies and research.</p>
+        </div>
+
+        <div class="card flex flex-col gap-3 p-7 shadow-md border border-[#14532D] h-full">
+          <i class="fa-solid fa-magnifying-glass-chart text-5xl"></i>
+          <h4 class="font-bold clamp-[text,xl,3xl] min-h-16 flex items-center">Research assistance</h4>
+          <p class="indent-5 opacity-85">Receive guidance in finding reliable sources, gathering useful information, and completing your academic research tasks.</p>
+        </div>
+
+        <div class="card flex flex-col gap-3 p-7 shadow-md border border-[#14532D] h-full">
+          <i class="fa-solid fa-shield-halved text-5xl"></i>
+          <h4 class="font-bold clamp-[text,xl,3xl] min-h-16 flex items-center">Current awareness service</h4>
+          <p class="indent-5 opacity-85">Stay informed about new library materials, available resources, recent updates, and important announcements for users.</p>
+        </div>
+
+        <div class="card flex flex-col gap-3 p-7 shadow-md border border-[#14532D] h-full">
+          <i class="fa-solid fa-users text-5xl"></i>
+          <h4 class="font-bold clamp-[text,xl,3xl] min-h-16 flex items-center">User orientation</h4>
+          <p class="indent-5 opacity-85">Learn how to use library facilities, access available resources, and follow library rules and procedures.</p>
+        </div>
+
+        <div class="card flex flex-col gap-3 p-7 shadow-md border border-[#14532D] h-full">
+          <i class="fa-solid fa-book-bookmark text-5xl"></i>
+          <h4 class="font-bold clamp-[text,xl,3xl] min-h-16 flex items-center">Referral</h4>
+          <p class="indent-5 opacity-85">Receive guidance in finding other libraries, institutions, or resources that can support your information needs.</p>
+        </div>
+
+        <div class="card flex flex-col gap-3 p-7 shadow-md border border-[#14532D] h-full">
+          <i class="fa-solid fa-globe text-5xl"></i>
+          <h4 class="font-bold clamp-[text,xl,3xl] min-h-16 flex items-center">Virtual reference service</h4>
+          <p class="indent-5 opacity-85">Connect with library staff online to ask questions, find information, and receive help with research.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="py-10 bg-[#14532D] text-white px-[10%] grid gap-4">
+      <h2 class="text-center text-3xl font-semibold">CvSU Bacoor Facebook Page</h2>
+      <p class="text-center opacity-80">Stay connected with the Cavite State University – Bacoor Campus Library through our Facebook page. Get the latest news, important announcements, library updates, upcoming events, and other useful information to keep you informed and updated.</p>
+
+      <div class="grid grid-cols-2 text-center pt-4">
+        <div class="grid gap-2">
+          <a href="https://www.facebook.com/CvSUBacoorCityCampusLibrary"><i
+              class="fa-brands fa-square-facebook text-5xl"></i></a>
+          <div class="leading-tight text-sm">
+            <p>CvSU Bacoor</p>
+            <p>Library Page</p>
+          </div>
+        </div>
+
+        <div class="grid gap-2">
+          <a href="https://www.facebook.com/CvSUBacoorCityCampus"><i
+              class="fa-brands fa-square-facebook text-5xl"></i></a>
+          <div class="leading-tigh text-sm">
+            <p>CvSU Bacoor</p>
+            <p>Official Page</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-4 px-[8%] text-[#14532D] grid md:grid-cols-2 gap-3 text-sm text-center">
+      <div>
+        <p class="md:text-left">Copyright © 2026 Cavite State University</p>
+        <p class="md:text-left">Bacoor Campus - Library System</p>
+      </div>
+      <p class="md:text-right"> CvSU Bacoor Library System v1.0.0</p>
+    </div>
+  </footer>
+</body>
+</html>
