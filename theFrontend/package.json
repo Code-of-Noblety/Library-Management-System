@@ -1,0 +1,20 @@
+{
+  "name": "thefrontend",
+  "version": "1.0.0",
+  "description": "Plain HTML, CSS and JavaScript (no build step, no npm). Open this folder in any IDE.",
+  "main": "index.js",
+  "scripts": {
+    "tailwind": "npx @tailwindcss/cli -i ./css/input.css -o ./css/output.css --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "tailwind-clamp": "^4.5.1",
+    "tailwindcss": "^4.3.5"
+  }
+}
