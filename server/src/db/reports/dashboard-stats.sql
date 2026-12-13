@@ -1,9 +1,9 @@
 SELECT
-    (SELECT COUNT(DISTINCT studentID)
-        FROM LIBRARY_VISITS
-        WHERE VisitDate = CURDATE()
-        AND Timeout IS NULL
-        AND ExpectedTimeout > CURTIME()) AS insideNow,
+    -- (SELECT COUNT(DISTINCT studentID)
+    --     FROM LIBRARY_VISITS
+    --     WHERE VisitDate = CURDATE()
+    --     AND Timeout IS NULL
+    --     AND ExpectedTimeout > CURTIME()) AS insideNow,
     (SELECT COUNT(DISTINCT studentID)
         FROM LIBRARY_VISITS
         WHERE VisitDate = CURDATE()) AS uniqueVisitorsToday,

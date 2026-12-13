@@ -1,3 +1,0 @@
-UPDATE LIBRARY_VISITS
-SET Timeout = CURTIME()
-WHERE visitID = ? AND Timeout IS NULL;
