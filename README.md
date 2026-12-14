@@ -120,7 +120,7 @@ python3 -m http.server 5500
 
 | Page | Address |
 |---|---|
-| Public catalog | `http://localhost:5500/index.html` |
+| Public catalog | `http://localhost:5500/catalog.html` |
 | Librarian sign in | `http://localhost:5500/login.html` |
 | Admin panel | `http://localhost:5500/admin.html` |
 | Check-in kiosk | `http://localhost:5500/kiosk.html` |

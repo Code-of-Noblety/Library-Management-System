@@ -6,7 +6,7 @@ export const getDashboard = async () => {
     const r = rows[0];
 
     return {
-        insideNow: Number(r.insideNow),
+        // insideNow: Number(r.insideNow),
         uniqueVisitorsToday: Number(r.uniqueVisitorsToday),
         activeBorrows: Number(r.activeBorrows),
         overdueBooks: Number(r.overdueBooks),
